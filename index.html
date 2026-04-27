@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini App Preguntas</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            margin-top: 100px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            width: 320px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            color: #7c3aed;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        button {
+            background: linear-gradient(45deg, #8b5cf6, #3b82f6);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #resultado {
+            font-size: 26px;
+            margin-top: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>🔮 Haz tu pregunta</h2>
+        <input type="text" id="pregunta" placeholder="Escribe tu pregunta aquí...">
+        <br>
+        <button onclick="generar()">✨ Responder ✨</button>
+        <p id="resultado">🤔</p>
+    </div>
+
+    <script>
+        // Fondo degradado aplicado con JavaScript
+        document.body.style.background = "linear-gradient(135deg, #c084fc, #a78bfa, #60a5fa, #3b82f6)";
+
+        function generar() {
+            let pregunta = document.getElementById('pregunta').value.trim();
+            let resultado = document.getElementById('resultado');
+
+            if (pregunta === "") {
+                resultado.innerText = "⚠️ Escribe una pregunta primero";
+                return;
+            }
+
+            let respuestas = [
+                'Sí 😄',
+                'No 😢',
+                'Tal vez 🤔',
+                'Quien sabe 😅',
+                'Sí, definitivamente ✨',
+                'Todo apunta a que sí 🌟',
+                'Sin duda alguna ✔️'
+            ];
+
+            let random = Math.floor(Math.random() * respuestas.length);
+
+            resultado.innerText = respuestas[random];
+        }
+    </script>
+
+</body>
+</html>
